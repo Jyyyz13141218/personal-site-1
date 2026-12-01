@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    background-color: #09090f;
+    color: #e4e4e7;
+  }
+
+  body {
+    @apply min-h-screen bg-[#09090f] text-zinc-200 antialiased selection:bg-cyan-400/20 selection:text-cyan-200;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(34, 211, 238, 0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 85% 10%, rgba(168, 85, 247, 0.08), transparent),
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    background-attachment: fixed;
+  }
+}
+
+/* 科技感卡片边框与悬浮光效 */
+.tech-card {
+  @apply relative rounded-2xl border border-zinc-800/80 bg-[#11111b]/75 backdrop-blur-md transition-all duration-300;
+}
+
+.tech-card:hover {
+  @apply border-cyan-400/35 shadow-[0_0_30px_-10px_rgba(34,211,238,0.2)];
+}
+
+/* 渐变文字 */
+.gradient-text {
+  @apply bg-gradient-to-r from-cyan-300 via-sky-300 to-purple-400 bg-clip-text text-transparent;
+}
+
+/* Markdown 文章正文样式 */
+.prose-tech {
+  @apply text-[16px] leading-relaxed text-zinc-300;
+}
+
+.prose-tech h1,
+.prose-tech h2,
+.prose-tech h3,
+.prose-tech h4 {
+  @apply scroll-mt-24 font-semibold tracking-tight text-zinc-100;
+}
+
+.prose-tech h2 {
+  @apply mt-10 mb-4 border-b border-zinc-800/80 pb-2 text-2xl;
+}
+
+.prose-tech h3 {
+  @apply mt-8 mb-3 text-xl text-cyan-200/95;
+}
+
+.prose-tech p {
+  @apply my-4 leading-7;
+}
+
+.prose-tech a {
+  @apply text-cyan-400 underline decoration-cyan-400/30 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-300;
+}
+
+.prose-tech ul {
+  @apply my-4 list-disc space-y-2 pl-6;
+}
+
+.prose-tech ol {
+  @apply my-4 list-decimal space-y-2 pl-6;
+}
+
+.prose-tech li::marker {
+  @apply text-cyan-400/80;
+}
+
+.prose-tech blockquote {
+  @apply my-6 rounded-r-xl border-l-2 border-cyan-400 bg-cyan-950/20 px-4 py-3 text-zinc-300 italic;
+}
+
+.prose-tech :not(pre) > code {
+  @apply rounded-md border border-zinc-700/70 bg-zinc-800/80 px-1.5 py-0.5 font-mono text-[0.875em] text-cyan-300;
+}
+
+.prose-tech pre {
+  @apply my-6 overflow-x-auto rounded-xl border border-zinc-800 bg-[#14141f] p-4 font-mono text-sm leading-6 shadow-lg;
+}
+
+.prose-tech pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+
+.prose-tech table {
+  @apply my-6 w-full border-collapse overflow-hidden rounded-xl border border-zinc-800 text-left text-sm;
+}
+
+.prose-tech th {
+  @apply border-b border-zinc-800 bg-zinc-900/90 px-4 py-2.5 font-semibold text-zinc-200;
+}
+
+.prose-tech td {
+  @apply border-b border-zinc-800/60 px-4 py-2.5 text-zinc-300;
+}
+
+.prose-tech hr {
+  @apply my-8 border-zinc-800;
+}
+
+.prose-tech img {
+  @apply my-6 rounded-xl border border-zinc-800;
+}

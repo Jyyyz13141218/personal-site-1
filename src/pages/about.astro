@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout
+  title={`关于与项目 | ${profile.name}`}
+  description={`${profile.name} 的个人简介、经历时间线与项目作品集。`}
+>
+  <!-- 个人简介 -->
+  <section class="mb-16">
+    <p class="mb-2 font-mono text-xs uppercase tracking-wider text-cyan-400">About</p>
+    <h1 class="mb-4 text-3xl font-bold text-zinc-100 sm:text-4xl">关于我</h1>
+    <p class="mb-6 text-lg text-zinc-300">{profile.role}</p>
+
+    <div class="tech-card p-6 sm:p-8">
+      <div class="space-y-4 text-base leading-relaxed text-zinc-300">
+        {profile.bio.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3 border-t border-zinc-800/80 pt-6">
+        {profile.socials.map((social) => (
+          <a
+            href={social.url}
+            target={social.url.startsWith('http') ? '_blank' : undefined}
+            rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+            class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/80 px-3.5 py-2 text-xs font-medium text-zinc-300 transition-colors hover:border-cyan-400/40 hover:text-cyan-300"
+          >
+            <SocialIcon icon={social.icon} class="h-4 w-4" />
+            <span>{social.label ?? social.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 经历时间线 -->
+  <section class="mb-16">
+    <p class="mb-2 font-mono text-xs uppercase tracking-wider text-purple-400">Timeline</p>
+    <h2 class="mb-8 text-2xl font-bold text-zinc-100">经历与履历</h2>
+
+    <div class="relative space-y-8 border-l border-zinc-800 pl-6">
+      {profile.experiences.map((exp) => (
+        <div class="relative">
+          <span class="absolute -left-[29px] top-1.5 h-3 w-3 rounded-full border-2 border-cyan-400 bg-[#09090f] shadow-[0_0_10px_rgba(34,211,238,0.6)]"></span>
+          <span class="mb-1 inline-block font-mono text-xs text-cyan-400">{exp.period}</span>
+          <h3 class="text-lg font-semibold text-zinc-100">
+            {exp.role} <span class="text-zinc-500">·</span>{' '}
+            <span class="text-zinc-300">{exp.organization}</span>
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">{exp.description}</p>
+          {exp.highlights && exp.highlights.length > 0 && (
+            <ul class="mt-3 space-y-1 text-sm text-zinc-400">
+              {exp.highlights.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-cyan-400"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 全部项目 -->
+  <section id="projects">
+    <p class="mb-2 font-mono text-xs uppercase tracking-wider text-emerald-400">Portfolio</p>
+    <h2 class="mb-6 text-2xl font-bold text-zinc-100">全部项目</h2>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      {profile.projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

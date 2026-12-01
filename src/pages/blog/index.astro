@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { profile } from '../../data/profile';
+
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const allTags = Array.from(
+  new Set(allPosts.flatMap((post) => post.data.tags))
+);
+---
+
+<BaseLayout
+  title={`文章 | ${profile.name}`}
+  description="技术笔记、项目复盘与思考随笔。"
+>
+  <section class="mb-10">
+    <p class="mb-2 font-mono text-xs uppercase tracking-wider text-cyan-400">Blog</p>
+    <h1 class="mb-3 text-3xl font-bold text-zinc-100 sm:text-4xl">文章归档</h1>
+    <p class="text-sm leading-relaxed text-zinc-400 sm:text-base">
+      共 {allPosts.length} 篇文章，记录工程实践、工具折腾与个人思考。
+    </p>
+  </section>
+
+  <!-- 标签筛选栏 -->
+  <section class="mb-8 flex flex-wrap gap-2" aria-label="按标签筛选文章">
+    <button
+      type="button"
+      data-tag="all"
+      class="tag-filter-btn active rounded-full border border-cyan-400/50 bg-cyan-400/15 px-3.5 py-1 font-mono text-xs text-cyan-200 transition-colors"
+    >
+      全部 ({allPosts.length})
+    </button>
+    {allTags.map((tag) => (
+      <button
+        type="button"
+        data-tag={tag}
+        class="tag-filter-btn rounded-full border border-zinc-800 bg-zinc-900/70 px-3.5 py-1 font-mono text-xs text-zinc-400 transition-colors hover:border-cyan-400/30 hover:text-zinc-200"
+      >
+        #{tag}
+      </button>
+    ))}
+  </section>
+
+  <!-- 文章列表 -->
+  <section id="posts-list" class="grid gap-4">
+    {allPosts.map((post) => (
+      <div class="post-item" data-tags={JSON.stringify(post.data.tags)}>
+        <PostCard
+          id={post.id}
+          title={post.data.title}
+          description={post.data.description}
+          pubDate={post.data.pubDate}
+          tags={post.data.tags}
+          body={post.body ?? ''}
+        />
+      </div>
+    ))}
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.tag-filter-btn');
+    const items = document.querySelectorAll<HTMLElement>('.post-item');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selectedTag = btn.getAttribute('data-tag') ?? 'all';
+
+        buttons.forEach((b) => {
+          b.classList.remove('border-cyan-400/50', 'bg-cyan-400/15', 'text-cyan-200');
+          b.classList.add('border-zinc-800', 'bg-zinc-900/70', 'text-zinc-400');
+        });
+        btn.classList.add('border-cyan-400/50', 'bg-cyan-400/15', 'text-cyan-200');
+        btn.classList.remove('border-zinc-800', 'bg-zinc-900/70', 'text-zinc-400');
+
+        items.forEach((item) => {
+          if (selectedTag === 'all') {
+            item.style.display = 'block';
+            return;
+          }
+          const tags: string[] = JSON.parse(item.getAttribute('data-tags') ?? '[]');
+          item.style.display = tags.includes(selectedTag) ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>
